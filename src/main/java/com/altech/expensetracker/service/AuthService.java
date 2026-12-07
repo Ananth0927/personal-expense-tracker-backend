@@ -33,7 +33,7 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
         User user = users.findByEmail(request.email().toLowerCase().trim())
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email id is not registered"));
         if (!encoder.matches(request.password(), user.getPassword())) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
